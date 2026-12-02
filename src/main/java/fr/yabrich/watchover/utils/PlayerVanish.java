@@ -5,6 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
+import org.bukkit.metadata.FixedMetadataValue;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -14,6 +15,9 @@ public class PlayerVanish {
     private static final ArrayList<UUID> vanished = new ArrayList<>();
     private static final ArrayList<UUID> staffvanished = new ArrayList<>();
 
+    // Convention commune aux plugins de vanish, lue notamment par TAB.
+    private static final String VANISH_METADATA = "vanished";
+
     public static void vanishPlayer(Player player, boolean sv) {
         if(sv){
             staffvanished.add(player.getUniqueId());
@@ -21,6 +25,7 @@ public class PlayerVanish {
         else {
             vanished.add(player.getUniqueId());
         }
+        setVanishMetadata(player);
 
         Location loc = player.getLocation().add(0, 1, 0);
 
@@ -49,6 +54,7 @@ public class PlayerVanish {
     public static void unvanishPlayer(Player player){
         staffvanished.remove(player.getUniqueId());
         vanished.remove(player.getUniqueId());
+        removeVanishMetadata(player);
 
         Location loc = player.getLocation().add(0, 1, 0);
 
@@ -63,6 +69,14 @@ public class PlayerVanish {
         for(Player p : Bukkit.getOnlinePlayers()){
             p.showPlayer(Main.getInstance(), player);
         }
+    }
+
+    public static void setVanishMetadata(Player player){
+        player.setMetadata(VANISH_METADATA, new FixedMetadataValue(Main.getInstance(), true));
+    }
+
+    public static void removeVanishMetadata(Player player){
+        player.removeMetadata(VANISH_METADATA, Main.getInstance());
     }
 
     public static boolean isPlayerVanished(Player player){

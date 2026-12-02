@@ -3,6 +3,7 @@ package fr.yabrich.watchover;
 import fr.yabrich.watchover.commands.*;
 import fr.yabrich.watchover.listeners.*;
 import fr.yabrich.watchover.tabcompleters.*;
+import fr.yabrich.watchover.utils.PlayerVanish;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -73,7 +74,8 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // azd
+        // Les listes de vanish sont perdues à l'arrêt : on ne laisse pas de metadata orpheline.
+        Bukkit.getOnlinePlayers().forEach(PlayerVanish::removeVanishMetadata);
     }
 
     public static Main getInstance() {
